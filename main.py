@@ -369,33 +369,76 @@ from collections import Counter
 
 # floor and ceil
 
-arr=[10,20,25,25,30,40,50]
+# arr=[10,20,25,25,30,40,50]
+#
+# target=25
+#
+# idx_floor,idx_ceil=0,len(arr)
+# low,high=0,len(arr)-1
+#
+# # floor - finds the last index
+# while low<=high:
+#     mid = int((low + high) / 2)
+#     if arr[mid]<=target:
+#         idx_floor=mid
+#         low=mid+1
+#     else:
+#         high=mid-1
+#
+# # ceil aka lower bound - finds the first index
+# low, high = 0, len(arr) - 1
+# while low<=high:
+#     mid=int((low+high)/2)
+#     if arr[mid]>=target:
+#         idx_ceil=mid
+#         high=mid-1
+#     else:
+#         low=mid+1
+#
+# print(idx_floor,idx_ceil)
 
-target=25
+# Peak element
 
-idx_floor,idx_ceil=0,len(arr)
-low,high=0,len(arr)-1
+# arr=[1,5,1,2,1]
+#
+# def find_peak(arr):
+#
+#     if len(arr)==1:
+#         return 0
+#
+#     if arr[0]>arr[1]:
+#         return 0
+#     if arr[len(arr)-1]>arr[len(arr)-2]:
+#         return len(arr)-1
+#     low, high = 1, len(arr) - 2
+#
+#     while low <= high:
+#         mid = int((low + high) / 2)
+#         if arr[mid] > arr[mid-1]:
+#             if arr[mid] > arr[mid + 1]: # peak
+#                 return mid
+#             else: #upward slope
+#                 low=mid+1
+#         elif arr[mid]<arr[mid-1] and arr[mid+1]<arr[mid]: # downward slope
+#             high=mid-1
+#         elif arr[mid]<arr[mid-1] and arr[mid+1]>arr[mid]: # between two slopes
+#             low=mid+1
+#     return -1
+#
+#
+# print(find_peak(arr))
 
-# floor aka upper bound - finds the last index
-while low<=high:
-    mid = int((low + high) / 2)
-    if arr[mid]<=target:
-        idx_floor=mid
-        low=mid+1
-    else:
-        high=mid-1
+# Linked List
 
-# ceil aka lower bound - finds the first index
-low, high = 0, len(arr) - 1
-while low<=high:
-    mid=int((low+high)/2)
-    if arr[mid]>=target:
-        idx_ceil=mid
-        high=mid-1
-    else:
-        low=mid+1
+class Node:
+    def __init__(self, value):
+        self.value = value
+        self.next=None
 
-print(idx_floor,idx_ceil)
+
+
+
+
 
 
 
